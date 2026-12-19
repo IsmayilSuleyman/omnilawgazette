@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni Law Gazette — Issue No. 26 | 13 – 19 December 2026</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f5f0e8;
+      color: #1a1a1a;
+      font-size: 10.5pt;
+      line-height: 1.55;
+    }
+
+    /* ── Page wrapper for print ── */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 36px 48px 60px;
+    }
+
+    /* ── Masthead ── */
+    .masthead {
+      border-top: 4px solid #1a1a1a;
+      border-bottom: 2px solid #1a1a1a;
+      text-align: center;
+      padding: 18px 0 14px;
+      margin-bottom: 0;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8pt;
+      color: #555;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      font-family: 'Arial', sans-serif;
+    }
+    .gazette-title {
+      font-size: 42pt;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-family: 'Georgia', serif;
+      text-transform: uppercase;
+    }
+    .gazette-title span {
+      font-weight: 300;
+      font-style: italic;
+    }
+    .masthead-sub {
+      font-size: 9pt;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #444;
+      margin-top: 6px;
+      font-family: 'Arial', sans-serif;
+    }
+    .masthead-rule {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      margin: 10px 0 4px;
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: #555;
+      font-family: 'Arial', sans-serif;
+      padding-top: 4px;
+    }
+
+    /* ── Week Banner ── */
+    .week-banner {
+      background: #1a1a1a;
+      color: #fff;
+      text-align: center;
+      padding: 7px 0;
+      font-family: 'Arial', sans-serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    /* ── Summary Box ── */
+    .summary-box {
+      border: 1px solid #ccc;
+      border-left: 4px solid #1a1a1a;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      background: #fafafa;
+    }
+    .summary-box h3 {
+      font-family: 'Arial', sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 5px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .summary-item {
+      text-align: center;
+    }
+    .summary-count {
+      font-size: 26pt;
+      font-weight: 700;
+      line-height: 1;
+      color: #1a1a1a;
+    }
+    .summary-label {
+      font-size: 7.5pt;
+      color: #555;
+      font-family: 'Arial', sans-serif;
+      margin-top: 2px;
+    }
+
+    /* ── Section Headers ── */
+    .section-header {
+      border-top: 2px solid #1a1a1a;
+      border-bottom: 1px solid #ccc;
+      padding: 6px 0 4px;
+      margin: 24px 0 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-institution {
+      font-family: 'Arial', sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #777;
+    }
+    .section-title {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .section-en {
+      font-size: 8pt;
+      color: #888;
+      font-style: italic;
+      font-family: 'Arial', sans-serif;
+      margin-left: auto;
+    }
+
+    /* ── Two-column content ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── Document Entry ── */
+    .doc-entry {
+      margin-bottom: 13px;
+      padding-bottom: 12px;
+      border-bottom: 1px dotted #d0d0d0;
+    }
+    .doc-entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .doc-tag {
+      display: inline-block;
+      font-size: 6.5pt;
+      font-family: 'Arial', sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 1px 5px;
+      margin-bottom: 4px;
+    }
+    .doc-tag.decree { background: #2c3e50; }
+    .doc-tag.order  { background: #4a4a4a; }
+    .doc-tag.bill   { background: #6b6b6b; }
+    .doc-tag.law    { background: #1a3a1a; }
+    .doc-tag.letter { background: #3a3a3a; }
+
+    .doc-number {
+      font-size: 7.5pt;
+      font-family: 'Arial', sans-serif;
+      color: #777;
+      margin-left: 5px;
+    }
+    .doc-date {
+      font-size: 7.5pt;
+      font-family: 'Arial', sans-serif;
+      color: #888;
+      float: right;
+    }
+    .doc-title {
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: 2px;
+      clear: right;
+    }
+    .doc-body {
+      font-size: 9pt;
+      color: #333;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ── Spotlight / Analysis ── */
+    .spotlight {
+      background: #f0ede6;
+      border: 1px solid #ccc;
+      padding: 14px 16px;
+      margin-top: 24px;
+    }
+    .spotlight-header {
+      font-family: 'Arial', sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #777;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .spotlight-item h4 {
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .spotlight-item p {
+      font-size: 9pt;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* ── Alert / Notice Box ── */
+    .notice {
+      border: 1px dashed #aaa;
+      padding: 10px 14px;
+      margin: 14px 0;
+      background: #f8f8f8;
+      font-size: 8.5pt;
+      color: #555;
+      font-family: 'Arial', sans-serif;
+    }
+    .notice strong { color: #333; }
+
+    /* ── Diplomatic letters table ── */
+    table.diplo {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+    }
+    table.diplo thead tr {
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    table.diplo thead th {
+      padding: 5px 8px;
+      text-align: left;
+    }
+    table.diplo tbody tr:nth-child(even) { background: #f5f5f5; }
+    table.diplo tbody td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #e8e8e8;
+      vertical-align: top;
+    }
+    .dir-in  { color: #1a4a1a; font-weight: 600; }
+    .dir-out { color: #4a1a1a; font-weight: 600; }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 2px solid #1a1a1a;
+      margin-top: 36px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 7.5pt;
+      font-family: 'Arial', sans-serif;
+      color: #777;
+    }
+    .footer-disclaimer {
+      max-width: 60%;
+      line-height: 1.4;
+    }
+    .footer-issue {
+      text-align: right;
+    }
+
+    /* ── Bill list ── */
+    .bill-list {
+      list-style: none;
+      padding: 0;
+    }
+    .bill-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dotted #d0d0d0;
+      font-size: 9.5pt;
+    }
+    .bill-list li:last-child { border-bottom: none; }
+    .bill-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      font-size: 7pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .bill-text { flex: 1; }
+    .bill-status {
+      flex-shrink: 0;
+      font-size: 7pt;
+      font-family: 'Arial', sans-serif;
+      color: #888;
+      font-style: italic;
+      margin-top: 3px;
+    }
+
+    /* ── Source unavailable ── */
+    .unavailable {
+      background: #fff8e1;
+      border: 1px solid #e0c060;
+      border-left: 4px solid #c0a000;
+      padding: 10px 14px;
+      font-family: 'Arial', sans-serif;
+      font-size: 8.5pt;
+      color: #6b5900;
+    }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background: #fff; font-size: 9.5pt; }
+      .page { padding: 0; margin: 0; max-width: 100%; }
+      .two-col, .three-col { break-inside: avoid; }
+      .section-header { break-after: avoid; }
+      .doc-entry { break-inside: avoid; }
+    }
+
+    /* ── Issue 25 additions ── */
+    a { color: #1a3a5c; }
+    .lead { border-top: 3px double #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 12px 0 14px; margin-bottom: 8px; }
+    .lead-kicker { font-family: 'Arial', sans-serif; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: #8a1c1c; margin-bottom: 6px; }
+    .lead-title { font-size: 19pt; line-height: 1.15; font-weight: 900; margin-bottom: 10px; }
+    .lead-body { font-size: 9.5pt; margin-bottom: 8px; text-align: justify; }
+    .lead-src { font-family: 'Arial', sans-serif; font-size: 7.5pt; color: #666; }
+    .col-label { font-family: 'Arial', sans-serif; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.15em; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 10px; }
+    .intro { font-size: 9pt; color: #444; margin-bottom: 14px; font-family: 'Arial', sans-serif; }
+    @media (max-width: 640px) {
+      .page { padding: 20px 16px 40px; }
+      .two-col, .spotlight-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .gazette-title { font-size: 28pt; }
+      .masthead-top, .masthead-meta { flex-direction: column; align-items: center; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>WEEKLY LEGISLATURE UPDATE</span>
+      <span>INTERNAL CIRCULATION — OMNI LAW FIRM</span>
+      <span>REPUBLIC OF AZERBAIJAN</span>
+    </div>
+    <div class="gazette-title">OMNI <span>Law</span> GAZETTE</div>
+    <div class="masthead-sub">Legislative Intelligence for Legal Professionals</div>
+    <hr class="masthead-rule" />
+    <div class="masthead-meta">
+      <span>ISSUE No. 26</span>
+      <span>REPORTING PERIOD: 13 – 19 DECEMBER 2026</span>
+      <span>PUBLISHED: SATURDAY, 19 DECEMBER 2026</span>
+    </div>
+  </header>
+
+  <div class="week-banner">
+    Week 51, 2026 &nbsp;·&nbsp; Republic of Azerbaijan &nbsp;·&nbsp; Legislative Monitor
+  </div>
+
+  <div class="summary-box">
+    <h3>This Week at a Glance</h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-count">0</div>
+        <div class="summary-label">Laws<br>Published</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-count">3</div>
+        <div class="summary-label">Presidential Decrees<br>&amp; Orders (0 + 3)</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-count">29</div>
+        <div class="summary-label">Cabinet Decisions<br>&amp; Orders (22 + 7)</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-count">33</div>
+        <div class="summary-label">Milli Majlis Bills<br>Advanced / Tabled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAD STORY -->
+  <div class="lead">
+    <div class="lead-kicker">Lead Story · Financial Markets &amp; Fintech</div>
+    <h2 class="lead-title">Parliament tables a new Capital Market Law and Azerbaijan's first Crypto-Assets Market Law</h2>
+    <p class="lead-body">On 15 December the Milli Majlis posted two new framework laws for first reading, together with three companion amending bills. The <strong>Law on the Capital Market</strong> (173 articles) will <strong>replace the Law on the Securities Market</strong> (No. 1284-IVQ of 15 May 2015). It covers issuing, registering and publicly offering investment securities, prospectuses and information memoranda, price stabilisation, share buy-back programmes, derivatives and repo (including <strong>close-out netting under master agreements</strong>), securities lending and short selling, the central depository, settlement, central counterparties, market makers and <strong>securitisation</strong> (securitisation companies, servicing agents, true-sale of assets). It also sets out a full special regime for the forced liquidation of investment companies, with client-asset protection and finality of settlement, and adds insider lists and disclosure of significant holdings. The Central Bank stays the regulator.</p>
+    <p class="lead-body"><strong>Timing (Capital Market bill):</strong> the Law enters into force <strong>9 months after publication</strong>. Licensed persons, banks providing investment services, issuers and the central depository must comply by that date. Licences issued before then must be <strong>re-issued on application within 6 months</strong> of entry into force, or they lapse.</p>
+    <p class="lead-body"><strong>Law on the Crypto-Assets Market</strong> (44 articles): crypto-assets are <strong>not money or currency</strong> and may not be used as a means of payment in Azerbaijan (Art. 3.1). Regulated crypto-asset services are exchange for fiat or for other crypto-assets, transfers between wallets, custody, operating a platform, <strong>tokenisation</strong>, receiving and transmitting orders, and advice. Only the following may provide them: investment companies, stock exchanges, banks, payment and e-money institutions (and local branches of foreign ones), the national postal operator, and specialised providers licensed under the Law. A specialised provider may do nothing else. The bill also covers token issuance, client-asset segregation, incident reporting, market abuse and cooperation with foreign providers. The <strong>Central Bank</strong> licenses and supervises. AML/CFT, targeted-sanctions and currency rules apply in full. The Law enters into force <strong>6 months after publication</strong>, and anyone already providing crypto services then has <strong>a further 6 months to obtain a licence</strong>.</p>
+    <p class="lead-body"><strong>Companion bills (first reading, 15 Dec):</strong> (i) a <strong>Civil Code</strong> amendment that renames "securities" legislation to "capital" legislation and <strong>lowers the 10% shareholding threshold in Art. 49.6 to 5%</strong> (10% kept for privatised JSCs), with holdings counted jointly or individually; (ii) <strong>Criminal Code and Administrative Offences Code</strong> amendments that extend the market-manipulation and insider offences (Arts. 202-2, 203-1) to the "capital and crypto-asset markets"; and (iii) an omnibus amending the Tax Code and the laws on State Duty, Enforcement, Registration of Legal Entities, Banks, the Central Bank, Advertising, Licences, AML/CFT, Targeted Financial Sanctions and Payment Services. A separate omnibus (Tax Code, Administrative Procedure Code, Migration Code, Currency Regulation, Bankruptcy, Commercial Secrets, Investment Funds, Crowdfunding and others) moved to <strong>second reading</strong> with a text dated 22 December.</p>
+    <p class="lead-src">Sources: <a href="https://meclis.gov.az/news-layihe.php?id=2782&amp;lang=az&amp;par=0">Capital Market bill</a> · <a href="https://meclis.gov.az/news-layihe.php?id=2781&amp;lang=az&amp;par=0">Crypto-Assets Market bill</a> · <a href="https://meclis.gov.az/news-layihe.php?id=2779&amp;lang=az&amp;par=0">Civil Code</a> · <a href="https://meclis.gov.az/news-layihe.php?id=2783&amp;lang=az&amp;par=0">Criminal &amp; AOC</a> · <a href="https://meclis.gov.az/news-layihe.php?id=2778&amp;lang=az&amp;par=0">Omnibus</a></p>
+  </div>
+
+  <!-- SECTION 1: PRESIDENT -->
+  <div class="section-header">
+    <span class="section-institution">Administration of the President</span>
+    <span class="section-title">President of the Republic</span>
+    <span class="section-en">Laws, Decrees &amp; Orders — 13–19 Dec 2026</span>
+  </div>
+
+  <p class="intro">A quiet week for normative acts while the President attended the G20 Summit in the United States. <strong>No laws or decrees</strong> were published between 12 and 19 December. The week's main document is a political declaration on the "Trump Route" corridor.</p>
+
+  <div class="two-col">
+    <div>
+      <p class="col-label">Statements &amp; International Instruments</p>
+
+      <div class="doc-entry">
+        <span class="doc-tag law">Declaration</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Declaration of Agreements on the Trump Route for International Peace and Prosperity (TRIPP)</div>
+        <div class="doc-body">Signed in Doral, Florida, by the United States, Armenia, Azerbaijan, Kazakhstan, Uzbekistan and Türkiye. The signatories welcome the "Trump Route" as a transit corridor open to all who respect the sovereignty and laws of the states it crosses. They commit to respect each other's territorial integrity and recognised borders, to promote trade, investment and exchanges, and invite other states to join. <strong>Practice note:</strong> this is a political declaration, not a ratifiable treaty, but it signals coming transit, customs and infrastructure agreements. Logistics, energy and construction clients should watch for implementing instruments.</div>
+      </div>
+
+      <p class="col-label" style="margin-top:16px;">Decrees (Fərmanlar)</p>
+      <div class="doc-body" style="margin-bottom:12px;">None published this week.</div>
+    </div>
+
+    <div>
+      <p class="col-label">Orders (Sərəncamlar)</p>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Order</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">"Heydar Aliyev" Order Awarded to Donald Trump</div>
+        <div class="doc-body">Awarded in recognition of raising Azerbaijan–US relations to the level of a comprehensive strategic partnership. Issued the same day as the TRIPP Declaration.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Orders ×2</span>
+        <span class="doc-date">14 Dec 2026</span>
+        <div class="doc-title">State Awards</div>
+        <div class="doc-body">Poet Ramiz Rovshan receives the "Shohrat" Order. Aliagha Huseynov receives the "For Service to the Fatherland" Order, 2nd class.</div>
+      </div>
+
+      <p class="col-label" style="margin-top:16px;">Other Presidential Documents</p>
+      <div class="doc-body" style="margin-bottom:12px;">Congratulatory letters to Bahrain (16 Dec) and Qatar (18 Dec), and an address to the 3rd Forum of Azerbaijani Religious Figures (16 Dec). No legal effect.</div>
+
+      <div class="notice"><strong>Follow-up to Issue 25:</strong> the Cabinet adopted its implementing Order for the NGO Law overhaul (Law 517-VIIQD) on 15 December. Ministry of Justice proposals for aligning laws are due within one month and for Cabinet acts within five months. Central bodies have four months. <strong>The 30-day re-registration window for NGOs is not affected.</strong> See Section 2.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: CABINET -->
+  <div class="section-header">
+    <span class="section-institution">Nazirlər Kabineti</span>
+    <span class="section-title">Cabinet of Ministers</span>
+    <span class="section-en">Decisions &amp; Orders — 15–18 Dec 2026</span>
+  </div>
+
+  <p class="intro">A heavy week: <strong>22 Decisions</strong> (Nos. 406–427) and <strong>7 Orders</strong> on 15–18 December. The most important for practice are new rules on managing and selling property under criminal arrest (No. 408), steel tariffs (No. 411), fuel duties and excise (Nos. 412–413), a furniture technical regulation (No. 414) and the 2027 religious holidays (No. 418).</p>
+
+  <div class="two-col">
+    <div>
+      <p class="col-label">Decisions (Qərarlar)</p>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 408</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">New Rules: Improvement, Sale, Lease and Management of Property Under Arrest in Criminal Cases</div>
+        <div class="doc-body">Adopted under Criminal Procedure Code Art. 253-1.15. A court decision is needed. The investigating body acts on the owner's written application or consent (not needed for perishable or hazardous goods). It sends its request through a prosecutor authorised by the Prosecutor General to the <strong>State Property Service</strong> (Ministry of Economy), which gives an opinion within 10 working days. Arrested <strong>movable property</strong> is sold at auction by the "Auction Organisation Centre" after a compulsory valuation. A 5-member auction commission oversees sales. The deposit is 10% of the starting price. Unsold lots are re-offered at <strong>−10%, −25% and −50%</strong>. Separate chapters cover leasing and trust management of immovable property and protect owners' rights. <strong>Relevant to white-collar defence and asset-recovery work.</strong></div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 411</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Import Duty on Steel Wire and Nails Raised</div>
+        <div class="doc-body">Until 31 December 2030, HS 7217 10 (iron/non-alloy steel wire) and HS 7317 00 (nails, tacks and similar) carry <strong>15%, but not less than USD 200 per tonne</strong>. The base wire rate was 5%. In force 30 days after publication. Importers and construction clients should re-price.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decisions</span><span class="doc-number">Nos. 412, 413</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Fuel Import Excise and Customs Duty — Time Limit Moved from March to December</div>
+        <div class="doc-body">For motor gasoline and gas-oil headings (2710 12 413 0, 2710 12 510 1 and 2710 19 421–480), "March" becomes "December" in the excise-rate table (No. 412) and the customs-tariff table (No. 413). The end month of the current time-limited rates changes. Check the consolidated tables for the exact end date before quoting rates to importers.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 407</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Customs Fees Frozen for Non-Oil Exports</div>
+        <div class="doc-body">While compensation of export-clearance costs applies under Decree No. 685 (16 June 2026), customs fees for control, escort and storage of non-oil-gas exports <strong>may not be increased</strong>. Applies from 1 September 2026 to exports made by 30 September 2031.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 414</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Technical Regulation on Furniture Safety (TR 003/2026/AZ)</div>
+        <div class="doc-body">A new mandatory safety regulation for furniture products. <strong>In force 6 months after publication.</strong> Manufacturers and importers need to plan conformity assessment and labelling.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 406</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Social-Insurance Subsidy Extended to Nakhchivan</div>
+        <div class="doc-body">The state-budget subsidy of mandatory social-insurance contributions, available to employers in the liberated territories (2023–2033), now also covers employers in the <strong>Nakhchivan Autonomous Republic from 1 January 2026 to 1 January 2036</strong>. The Nakhchivan tax service handles reporting there.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 418</span>
+        <span class="doc-date">16 Dec 2026</span>
+        <div class="doc-title">2027 Religious Holidays Set</div>
+        <div class="doc-body">Ramadan: 9–10 March. Novruz: 20–24 March. Gurban: 16–17 May 2027. These are non-working days under Labour Code Art. 105. Update court-deadline and HR calendars.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 419</span>
+        <span class="doc-date">16 Dec 2026</span>
+        <div class="doc-title">Green Areas — Felling Without Replanting; Agricultural Land</div>
+        <div class="doc-body">The Rules on Removal of Green Areas and on Calculating Damage now allow felling <em>without</em> replanting in defined cases. A new ground covers greenery on arable or perennial-crop farmland that obstructs farming. Implements Law 422-VIIQD.</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="col-label">Decisions (continued)</p>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decision</span><span class="doc-number">No. 415</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">Winter-Season Preparedness Extended to Gas Storage, Sale &amp; Import</div>
+        <div class="doc-body">Aligns the energy autumn-winter readiness rules with the 2025 Gas Supply Law. Storage, sale and import of gas are added to the activities covered.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decisions</span><span class="doc-number">Nos. 420–423</span>
+        <span class="doc-date">16 Dec 2026</span>
+        <div class="doc-title">Law 492-VIIQD (Uniformed Services) — Implementing Package</div>
+        <div class="doc-body">New relocation-expense rules for military personnel and for police, emergency, prosecution, justice, migration and customs officers (No. 422). New rules on Ministry of Defence allowances (No. 421). Consequential amendments and repeals of Cabinet acts (Nos. 420, 423).</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag decree">Decisions</span><span class="doc-number">Nos. 409, 410, 416, 417, 424–427</span>
+        <span class="doc-date">15–17 Dec 2026</span>
+        <div class="doc-title">Administrative Amendments</div>
+        <div class="doc-body">Repeal of the 2002 diplomatic-rank pay rules, from 1 Jan 2026 (409). Shusha monument-protection rules now cover demining (410). Baku Executive Power restructuring (416). Ministry of Agriculture bodies (417). Charters of the water JSCs (424). Food norms in hospitals and schools (425). Ministry of Finance subordinate bodies (426). Tovuz master plan (427).</div>
+      </div>
+
+      <p class="col-label" style="margin-top:16px;">Orders (Sərəncamlar)</p>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Order</span><span class="doc-number">No. 922s</span>
+        <span class="doc-date">15 Dec 2026</span>
+        <div class="doc-title">NGO Law Overhaul (Law 517-VIIQD, Decree 836) — Implementation</div>
+        <div class="doc-body">The Ministry of Justice, with the Ministries of Economy and Finance and the NGO State Support Agency, is to propose alignment of laws and Presidential acts within <strong>1 month</strong> and of Cabinet acts within <strong>5 months</strong>. Central bodies are to align their acts within 4 months.</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Orders</span><span class="doc-number">Nos. 924s, 931s, 932s</span>
+        <span class="doc-date">15–16 Dec 2026</span>
+        <div class="doc-title">Diplomatic Service, MoD Pay &amp; Uniformed-Services Laws — Implementation</div>
+        <div class="doc-body">Implement Decree 835 (Law 491-VIIQD, diplomatic service and pensions), Decree 834 (MoD rank pay) and Decree 833 (Law 492-VIIQD).</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Orders</span><span class="doc-number">Nos. 946s, 947s</span>
+        <span class="doc-date">18 Dec 2026</span>
+        <div class="doc-title">ASAN Service &amp; ICT Administrative-Offence Powers — Implementation</div>
+        <div class="doc-body">Implement Decree 837 (ASAN staffing) and Decree 838, which gave the Digital Ministry and the ICT Agency protocol powers for information-sector offences (see Issue 25).</div>
+      </div>
+
+      <div class="doc-entry">
+        <span class="doc-tag order">Order</span><span class="doc-number">No. 938s</span>
+        <span class="doc-date">17 Dec 2026</span>
+        <div class="doc-title">Naftalan Medical Research Programme 2026–2029 — Lead Agency Swapped</div>
+        <div class="doc-body">Technical change to the lead and co-implementing agencies for item 2.1.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: MILLI MAJLIS -->
+  <div class="section-header">
+    <span class="section-institution">Parliament of Azerbaijan</span>
+    <span class="section-title">Milli Majlis</span>
+    <span class="section-en">Bills, Laws, Resolutions &amp; Reports — 13–19 Dec 2026</span>
+  </div>
+
+  <p class="intro">The year-end push continues. <strong>33 bills</strong> were posted or advanced with texts dated 15–22 December: 13 at third reading, 7 at second reading and 13 at first reading. Texts dated 22 December are for next week's sitting. The <strong>2027 State Budget</strong> package and the <strong>Law on Conflict of Interest</strong> reached third reading on 15 December. No new entries appeared in the registers of adopted laws (latest 27 Nov), resolutions (latest 3 Nov) or reports (latest 26 May). Expect the signing and publication of a large batch of laws before the New Year.</p>
+
+  <div class="two-col">
+    <div>
+      <p class="col-label">Third Reading (final)</p>
+      <div class="doc-entry"><span class="doc-tag bill">III</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">2027 State Budget · 2027 State Social Protection Fund Budget · 2027 Subsistence Minimum · 2027 Need Criterion</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Budget-package amendments: Labour, Civil Procedure, Family, Civil, Election &amp; Competition Codes and other laws; Civil Procedure &amp; Migration Codes and others; Forest, Criminal, Tax &amp; Administrative Offences Codes and environmental laws</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III · New law</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Law on Conflict of Interest</div>
+        <div class="doc-body">Framework for officials' conflicts of interest, including restrictions after leaving public service. Watch for signature. It will affect the hiring of former officials.</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III · New law</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Law on Product Certificates</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Civil Code &amp; Law on Enforcement — Amendments</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III</span><span class="doc-date">22 Dec</span>
+        <div class="doc-title">Civil Code &amp; Law on the State Register of Immovable Property — Amendments</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">III</span><span class="doc-date">22 Dec</span>
+        <div class="doc-title">Tax Code — Amendment · Tax Code &amp; Law on Customs Tariff — Amendments</div></div>
+
+      <p class="col-label" style="margin-top:16px;">Second Reading</p>
+      <div class="doc-entry"><span class="doc-tag bill">II</span><span class="doc-date">22 Dec</span>
+        <div class="doc-title">Financial-sector omnibus — Tax, Administrative Procedure &amp; Migration Codes; Currency Regulation, Bankruptcy, Commercial Secrets, Banks, Insurance, Investment Funds, E-Commerce, Payment Services, Public Procurement, Crowdfunding and other laws</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">II</span><span class="doc-date">22 Dec</span>
+        <div class="doc-title">Tax Code; Social Insurance, Information, Telecommunications, Education, Advertising, Licences, Cashless Settlements, Tobacco, Artificial Land Plots in the Caspian and other laws</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">II · Const. Law</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Constitutional Law on the Human Rights Commissioner (Ombudsman) — Amendment</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">II</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Laws on Notariat &amp; State Duty · Law on Motor Roads · Penal Enforcement Code &amp; Justice Service Law</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">II</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Environmental omnibus — Water &amp; Forest Codes; Subsoil, Waste, Environmental Protection and other laws</div></div>
+    </div>
+
+    <div>
+      <p class="col-label">First Reading</p>
+      <div class="doc-entry"><span class="doc-tag bill">I · New law</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Law on the Capital Market</div>
+        <div class="doc-body">Replaces the 2015 Securities Market Law. See the Lead Story.</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">I · New law</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Law on the Crypto-Assets Market</div>
+        <div class="doc-body">First licensing regime for crypto-asset service providers, supervised by the Central Bank. See the Lead Story.</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">I</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Civil Code — Amendment (capital-market companion)</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">I</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Criminal Code &amp; Administrative Offences Code — market abuse in capital and crypto-asset markets</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">I</span><span class="doc-date">15 Dec</span>
+        <div class="doc-title">Crypto companion omnibus — Tax Code; State Duty, Enforcement, Legal-Entity Registration, Banks, Central Bank, Advertising, Licences, AML/CFT, Targeted Sanctions, Payment Services laws</div></div>
+      <div class="doc-entry"><span class="doc-tag bill">I · Ratification ×8</span><span class="doc-date">18 Dec</span>
+        <div class="doc-title">Visa-waiver agreements</div>
+        <div class="doc-body">Ordinary passports: Antigua &amp; Barbuda, St Kitts &amp; Nevis, Dominican Republic, Colombia. Diplomatic/service passports: Antigua &amp; Barbuda, St Kitts &amp; Nevis, Benin, Bangladesh.</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CONSTITUTIONAL COURT -->
+  <div class="section-header">
+    <span class="section-institution">Konstitusiya Məhkəməsi</span>
+    <span class="section-title">Constitutional Court</span>
+    <span class="section-en">Decisions — constcourt.gov.az</span>
+  </div>
+  <div class="notice"><strong>No new decisions published this week.</strong> The latest decision on the register is still that of <strong>23 November 2026</strong> (interpretation of Civil Code Art. 192.1 and Administrative Offences Code Art. 398), covered in an earlier issue.</div>
+
+  <!-- SECTION 5: E-QANUN -->
+  <div class="section-header">
+    <span class="section-institution">Official Legislative Database</span>
+    <span class="section-title">e-Qanun</span>
+    <span class="section-en">Normative Acts Register — e-qanun.az</span>
+  </div>
+  <div class="unavailable"><strong>⚠ Not machine-readable.</strong> e-qanun.az's home page now offers only search tools (AI-assisted and standard) and has no list of new acts, even when loaded in a browser. The acts above are taken from the issuing bodies' own official portals. Check consolidated texts on e-qanun.az before relying on them.</div>
+
+  <!-- SPOTLIGHT -->
+  <div class="spotlight">
+    <div class="spotlight-header">Regulatory Spotlight — Action Points, Week 51</div>
+    <div class="spotlight-grid">
+      <div class="spotlight-item">
+        <h4>1. Capital Markets &amp; Crypto: Start Gap Analyses</h4>
+        <p>Brokers, banks with investment licences, issuers, the depository and any business offering crypto exchange, custody or tokenisation face new licensing. Capital-market licences must be re-issued within 6 months of entry into force. Crypto providers need a Central Bank licence within 6 months after the law takes effect. Comments can still shape the bills before second reading.</p>
+      </div>
+      <div class="spotlight-item">
+        <h4>2. Criminal Asset Arrest: New Sale and Management Rules</h4>
+        <p>Decision 408 lets arrested property be sold, leased or put under management before the case ends, with stepped price cuts at repeat auctions. Defence teams should decide early whether to consent, object or propose an alternative measure to protect the asset's value.</p>
+      </div>
+      <div class="spotlight-item">
+        <h4>3. Trade: Steel Duties, Fuel Rates, Furniture TR</h4>
+        <p>Steel wire and nails attract 15% (minimum USD 200/t) until 2030, 30 days after publication. Fuel excise and customs time limits move from March to December. The furniture technical regulation applies in 6 months. Review import pricing and conformity plans.</p>
+      </div>
+      <div class="spotlight-item">
+        <h4>4. Year-End Signing Wave</h4>
+        <p>The 2027 Budget, the Conflict of Interest Law, the Product Certificates Law, Tax and Customs Code changes and the Civil Code real-estate and enforcement bills are at or near final reading. Expect publication in late December. Diarise the 2027 holidays: 9–10 March, 20–24 March and 16–17 May.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-disclaimer">
+      <strong>Omni Law Gazette</strong> is an internal digest compiled by Omni Law Firm for informational purposes only. It does not constitute legal advice. The items are summarised from official government portals as published on 19 December 2026. English titles are working translations, and bill texts are first-reading drafts that may change. Consult the primary texts before relying on any item. Sources: president.az · nk.gov.az · meclis.gov.az · constcourt.gov.az · e-qanun.az
+    </div>
+    <div class="footer-issue">
+      <strong>Issue No. 26</strong><br>
+      Week of 13 – 19 Dec 2026<br>
+      Compiled: 19 December 2026<br>
+      © 2026 Omni Law Firm
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
